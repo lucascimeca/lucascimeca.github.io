@@ -13,7 +13,7 @@
 <meta name="description" content="{{ page_desc }}">
 <link rel="canonical" href="{{ page.url | absolute_url }}">
 
-{%- if site.noindex %}
+{%- if site.noindex or page.noindex %}
 <meta name="robots" content="noindex, nofollow">
 {%- endif %}
 

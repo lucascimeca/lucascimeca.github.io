@@ -1,0 +1,262 @@
+---
+layout: default
+title: Panel test
+permalink: /panel-test-a7f3/
+noindex: true
+sitemap: false
+description: Unlisted preview of a new roles panel.
+---
+
+<div class="wrap home-grid">
+
+  <!-- ==================================================== Main column -->
+  <div class="home-main">
+
+    {%- assign now_roles = site.data.experience.current | where_exp: "c", "c.hidden != true" %}
+    {%- if now_roles.size > 0 %}
+    <section class="home-intro">
+      {%- for c in now_roles %}
+      <div class="now">
+        <span class="now-label">Now</span>
+        <span class="now-title">{{ c.role }} @ <span class="mark">{{ c.org }}</span></span>
+        {%- if c.note %}<span class="now-note">{{ c.note }}</span>{% endif %}
+      </div>
+      {%- endfor %}
+    </section>
+    {%- endif %}
+
+    <section class="block">
+      <h2 class="eyebrow">Biography</h2>
+      <div class="post-body" style="padding:0">
+        <p>
+          I am currently working on something new in AI &amp; Science, more soon!
+        </p>
+        <p>
+          I have worked as an AI Research Scientist at
+          <a href="https://sapient.inc/" target="_blank" rel="noopener">Sapient Intelligence</a>,
+          solving problems at the intersection of reasoning, language, and vision, and
+          co-developing HRM-Text and Unigen, state-of-the-art models for their size. I was also a
+          visiting AI research scientist at
+          <a href="https://naver-career.github.io/kr/service/clova/naver-ai-lab/" target="_blank" rel="noopener">Naver Corp.</a>,
+          where I did work on representation learning, robustness, and generalization.
+        </p>
+        <p>
+          Earlier, I obtained my PhD from the
+          <a href="https://www.cam.ac.uk/" target="_blank" rel="noopener">University of Cambridge</a>,
+          where I worked with Prof. Fumiya Iida on AI and Computer Vision for bio-inspired
+          robotics systems, and during which time I briefly joined the Center for Brains,
+          Minds, and Machines at
+          <a href="https://www.mit.edu/" target="_blank" rel="noopener">MIT</a>
+          to work on coding agents. Afterwards, three postdoctoral fellowships took me from
+          <a href="https://www.harvard.edu/" target="_blank" rel="noopener">Harvard University</a>
+          and
+          <a href="https://www.dana-farber.org/" target="_blank" rel="noopener">Dana-Farber</a>,
+          where I used machine learning to answer fundamental questions in tumor biology and
+          immunotherapy, and finally to the
+          <a href="https://mila.quebec/en" target="_blank" rel="noopener">Mila AI Institute</a>,
+          where I worked with Yoshua Bengio on topics spanning generative AI and probabilistic
+          inference, with applications to language, vision, scientific discovery, and robotics.
+        </p>
+        <p>
+          I received my BEng in Artificial Intelligence and Software Engineering from the
+          <a href="https://www.ed.ac.uk/" target="_blank" rel="noopener">University of Edinburgh</a>
+          in 2017 with First Class Honors, graduating top of my class and receiving the Howe
+          Prize for the best performance in Artificial Intelligence.
+        </p>
+      </div>
+    </section>
+
+    <section class="block">
+      <h2 class="eyebrow">Research interests</h2>
+      <div class="post-body" style="padding:0">
+        <p>
+          I am interested in the interplay between foundational AI research and its applications
+          to critical domains, from biology to robotics. In recent years, I have seen AI getting
+          increasingly better at innumerable tasks, from coding and math to language, vision,
+          video, and computer use, especially where data is abundant and feedback comes fast.
+          The physical world is a different story: despite brilliant work in AI and robotics,
+          getting AI to work out there is still one of the hardest problems around.
+        </p>
+        <p>
+          I believe progress in core domains such as continual learning, fast adaptation, latent
+          reasoning, long-range memory, and world modeling will bring about the next generation
+          of AI models, the first to hope to work within complex real-world environments.
+          Importantly, I believe these core advancements will soon enable us to make science
+          faster, more rigorous, and more reproducible, bringing about discoveries previously
+          out of reach.
+        </p>
+        <p>
+          For collaborations, reach me at
+          <a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a>.
+        </p>
+      </div>
+    </section>
+
+    <!-- Roles and education, side by side -->
+    <section class="block panel-test">
+      <style>
+        /* Scoped to this test page only — nothing here touches the live stylesheet. */
+        .panel-test .dual .eyebrow { border-bottom: 0; }
+        .panel-test .sec-label {
+          font-family: var(--mono);
+          font-size: .6875rem;
+          font-weight: 500;
+          letter-spacing: .08em;
+          text-transform: uppercase;
+          color: var(--fg-faint);
+          margin: 1.9rem 0 0;
+          padding: 0 0 .4rem;
+          border-bottom: 1px solid var(--line);
+        }
+        .panel-test .reclist > .sec-label:first-child { margin-top: 0; }
+        /* Dates move above the logo; the bold line starts level with them. */
+        .panel-test .rec { grid-template-rows: auto auto; row-gap: .3rem; border-top: 0; padding: .85rem 0 .6rem; }
+        .panel-test .rec-years { grid-column: 1; grid-row: 1; margin: 0; white-space: nowrap; }
+        .panel-test .rec-logo { grid-row: 2; }
+        .panel-test .rec-body { grid-column: 2; grid-row: 1 / span 2; }
+        .panel-test .reclist .rec:last-child { border-bottom: 0; }
+        .panel-test .rec-logo--tbd {
+          border-style: dashed;
+          color: var(--fg-faint);
+          font-family: var(--mono);
+          font-size: .95rem;
+          display: grid;
+          place-items: center;
+        }
+      </style>
+
+      <div class="dual">
+
+        <div>
+          <h2 class="eyebrow">Academia</h2>
+          <div class="reclist">
+
+            <p class="sec-label">Postdoc</p>
+            <div class="rec">
+              <span class="rec-logo"><img src="{{ '/assets/img/logos/mila.png' | relative_url }}" alt="" loading="lazy"></span>
+              <p class="rec-years">2023–25</p>
+              <div class="rec-body">
+                <p class="rec-role">Postdoctoral Research Fellow</p>
+                <p class="rec-org"><span class="mark">Mila AI Institute</span><br>Montreal, Canada</p>
+              </div>
+            </div>
+            <div class="rec">
+              <span class="rec-logo"><img src="{{ '/assets/img/logos/harvard.png' | relative_url }}" alt="" loading="lazy"></span>
+              <p class="rec-years">2021–23</p>
+              <div class="rec-body">
+                <p class="rec-role">Postdoctoral Research Fellow</p>
+                <p class="rec-org"><span class="mark">Harvard University</span> and <span class="mark">Dana-Farber</span><br>Boston, USA</p>
+              </div>
+            </div>
+            <div class="rec">
+              <span class="rec-logo"><img src="{{ '/assets/img/logos/cambridge.png' | relative_url }}" alt="" loading="lazy"></span>
+              <p class="rec-years">2020–21</p>
+              <div class="rec-body">
+                <p class="rec-role">Postdoctoral Research Associate</p>
+                <p class="rec-org"><span class="mark">University of Cambridge</span><br>Cambridge, UK</p>
+              </div>
+            </div>
+
+            <p class="sec-label">PhD</p>
+            <div class="rec">
+              <span class="rec-logo"><img src="{{ '/assets/img/logos/cambridge.png' | relative_url }}" alt="" loading="lazy"></span>
+              <p class="rec-years">2017–20</p>
+              <div class="rec-body">
+                <p class="rec-role">PhD in Artificial Intelligence and Robotics</p>
+                <p class="rec-org"><span class="mark">University of Cambridge</span><br>Cambridge, UK</p>
+              </div>
+            </div>
+
+            <p class="sec-label">Bachelor</p>
+            <div class="rec">
+              <span class="rec-logo"><img src="{{ '/assets/img/logos/edinburgh.png' | relative_url }}" alt="" loading="lazy"></span>
+              <p class="rec-years">2013–17</p>
+              <div class="rec-body">
+                <p class="rec-role">BEng (Hons) in Artificial Intelligence and Software Engineering</p>
+                <p class="rec-org"><span class="mark">University of Edinburgh</span><br>Edinburgh, UK</p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <div>
+          <h2 class="eyebrow">Industry</h2>
+          <div class="reclist">
+
+            <p class="sec-label">Executive</p>
+            <div class="rec">
+              <span class="rec-logo rec-logo--tbd" aria-hidden="true">?</span>
+              <p class="rec-years">2026 —</p>
+              <div class="rec-body">
+                <p class="rec-role">Something New</p>
+                <p class="rec-org"><span class="mark">Stealth Startup</span><br>New York, USA</p>
+              </div>
+            </div>
+
+            <p class="sec-label">Research</p>
+            <div class="rec">
+              <span class="rec-logo"><img src="{{ '/assets/img/logos/sapient.jpg' | relative_url }}" alt="" loading="lazy"></span>
+              <p class="rec-years">2025–26</p>
+              <div class="rec-body">
+                <p class="rec-role">Staff AI Research Scientist</p>
+                <p class="rec-org"><span class="mark">Sapient Intelligence</span><br>Boston, USA</p>
+              </div>
+            </div>
+            <div class="rec">
+              <span class="rec-logo"><img src="{{ '/assets/img/logos/naver.png' | relative_url }}" alt="" loading="lazy"></span>
+              <p class="rec-years">2021</p>
+              <div class="rec-body">
+                <p class="rec-role">Visiting Research Scientist</p>
+                <p class="rec-org"><span class="mark">Naver Corp.</span><br>Seoul, South Korea</p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+
+      <p style="margin-top:1.75rem">
+        <a class="btn" href="{{ '/work/' | relative_url }}">
+          Full work history {% include icon.html name="arrow-right" %}
+        </a>
+      </p>
+    </section>
+
+    {%- if site.show_posts %}
+    {%- assign visible_posts = site.posts | where_exp: "p", "p.visible != false" -%}
+    {%- if visible_posts.size > 0 %}
+    <section class="block">
+      <h2 class="eyebrow">Posts</h2>
+      <div class="card-grid">
+        {%- for post in visible_posts limit: 4 %}
+        {% include post-card.html post=post %}
+        {%- endfor %}
+      </div>
+      {%- if visible_posts.size > 4 %}
+      <p style="margin-top:2rem">
+        <a class="btn" href="{{ '/posts/' | relative_url }}">
+          All posts {% include icon.html name="arrow-right" %}
+        </a>
+      </p>
+      {%- endif %}
+    </section>
+    {%- endif %}
+    {%- endif %}
+
+  </div>
+
+  <!-- ==================================================== Side column -->
+  <aside class="home-side">
+    <div class="home-side-inner">
+      <div class="portrait">
+        <img src="{{ '/assets/img/luca-scimeca.jpg' | relative_url }}"
+             alt="Portrait of Luca Scimeca" width="1100" height="1375">
+      </div>
+
+      {% include links.html %}
+    </div>
+  </aside>
+
+</div>
